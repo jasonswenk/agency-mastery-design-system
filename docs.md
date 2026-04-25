@@ -134,14 +134,30 @@ Pair rule: never use the same family for headlines and body. Do not introduce a 
 
 ### Loading
 
-All three families are Google Fonts. Loading is required, otherwise the browser substitutes system fonts and the type ladder breaks visually.
+All three families are SIL Open Font License (Google Fonts). Loading is required, otherwise the browser substitutes system fonts and the type ladder breaks visually. Two paths.
+
+**CDN, default for the open web:**
 
 | Method | What to use |
 |---|---|
-| Consuming `tokens.css` directly | Already wired. The file imports the fonts at the top. |
-| Loading via HTML `<link>` tags | Copy `tokens/fonts.html` into your page `<head>`. |
-| Loading via a separate stylesheet | Use `tokens/fonts.css`. It is one `@import` line. |
+| Consuming `tokens.css` directly | Already wired. The file imports the fonts via Google Fonts. |
+| HTML `<link>` tags | Copy `tokens/fonts.html` into your page `<head>`. |
 | Tools asking for a single URL | `https://fonts.googleapis.com/css2?family=Raleway:wght@600;700&family=Poppins:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap` |
+
+**Self-hosted, for tools that block external fonts (Claude Design, intranet apps, offline builds):**
+
+Upload these six TTF files from `tokens/fonts/`:
+
+| File | Use |
+|---|---|
+| `Raleway-VariableFont_wght.ttf` | Variable axis, covers all Raleway weights including 600 and 700 |
+| `Poppins-Regular.ttf` | Weight 400 |
+| `Poppins-Medium.ttf` | Weight 500 |
+| `Poppins-SemiBold.ttf` | Weight 600 |
+| `Poppins-Bold.ttf` | Weight 700 |
+| `JetBrainsMono-VariableFont_wght.ttf` | Variable axis, covers all JetBrains Mono weights |
+
+The `@font-face` rules are pre-written in `tokens/fonts.css`. To switch tokens.css from CDN to self-hosted, comment out the Google Fonts `@import` and uncomment the local one. License texts live in `tokens/fonts/licenses/`.
 
 ### Scale
 
@@ -354,6 +370,10 @@ See `voice.md` for the full rules. The shorthand:
 - Six-step message sequence: Bottleneck Awareness, Role Redesign, Leadership Layer, Profit Protection, Enterprise Value, Sellable Asset. Every long-form deliverable maps to one stage.
 
 ## Changelog
+
+### 1.5.0, 2026-04-25
+- Added self-hosted font files in `tokens/fonts/` (Raleway variable, Poppins 400/500/600/700, JetBrains Mono variable). Six TTF files sourced from the canonical google/fonts repository. SIL Open Font License texts in `tokens/fonts/licenses/`. Reason: Claude Design and similar tools block external font CDNs and require font uploads. The CDN @import in tokens.css remains the default; the local @import is documented as a one-line swap.
+- Rewrote `tokens/fonts.css` with @font-face rules pointing at the local files.
 
 ### 1.4.0, 2026-04-25
 - Wired font loading into the tokens. `tokens.css` now imports Raleway, Poppins, and JetBrains Mono at the top, so any project consuming the file gets the brand fonts automatically. Added `tokens/fonts.css` (single @import) and `tokens/fonts.html` (link snippet) for tools that prefer isolated font loading. Added font source URLs to `tokens.json` typography metadata. Reason: Claude Design and similar tools warn when fonts are declared but not loaded, falling back to system substitutes.

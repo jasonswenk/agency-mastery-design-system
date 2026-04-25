@@ -4,12 +4,16 @@
   Two modes: default (light, web) and statement (dark, workshop).
   Apply mode by setting [data-mode="default"] or [data-mode="statement"] on a parent element.
 
-  Fonts are loaded via @import below. This makes tokens.css self-contained so any project
-  consuming this file gets Raleway, Poppins, and JetBrains Mono automatically.
-  If your tool prefers font loading via <link> tags or a separate file, see fonts.css and fonts.html.
+  Fonts load two ways:
+    1. CDN (default below). Works on the open web, fastest path for most projects.
+    2. Self-hosted. If your tool blocks external fonts, comment out the @import below
+       and uncomment the fonts.css line. Then upload the files in /tokens/fonts/ to
+       your tool. See fonts.css for the @font-face rules and tokens/fonts/licenses/
+       for OFL license texts.
 */
 
 @import url('https://fonts.googleapis.com/css2?family=Raleway:wght@600;700&family=Poppins:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+/* @import url('./fonts.css'); */
 
 :root,
 [data-mode="default"] {

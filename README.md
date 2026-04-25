@@ -22,7 +22,18 @@ design-system/
 ### In Claude Design
 Point Claude Design at `tokens/tokens.json` for the palette, type, spacing, radii, shadows, and motion. Hand it `voice.md` for copy rules. Hand it `docs.md` for component patterns and anti-patterns.
 
-If Claude Design warns "rendering typography with substitute web fonts," it needs the font import explicitly. Paste this URL into the font loading field, or paste the CSS @import below into its global stylesheet:
+If Claude Design asks you to upload font files, upload these six from `tokens/fonts/`:
+
+```
+Raleway-VariableFont_wght.ttf      (covers all weights of Raleway)
+Poppins-Regular.ttf                (weight 400)
+Poppins-Medium.ttf                 (weight 500)
+Poppins-SemiBold.ttf               (weight 600)
+Poppins-Bold.ttf                   (weight 700)
+JetBrainsMono-VariableFont_wght.ttf (covers all weights of JetBrains Mono)
+```
+
+If Claude Design accepts a Google Fonts URL or CSS import instead, use:
 
 ```
 https://fonts.googleapis.com/css2?family=Raleway:wght@600;700&family=Poppins:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap
@@ -31,6 +42,8 @@ https://fonts.googleapis.com/css2?family=Raleway:wght@600;700&family=Poppins:wgh
 ```css
 @import url('https://fonts.googleapis.com/css2?family=Raleway:wght@600;700&family=Poppins:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 ```
+
+All three fonts are SIL Open Font License. License texts live in `tokens/fonts/licenses/`.
 
 ### In raw HTML or a static page
 Link `tokens/tokens.css` in your `<head>`, set `data-mode="default"` or `data-mode="statement"` on `<body>`, and use the variables. Example: `color: var(--text); background: var(--bg);`.

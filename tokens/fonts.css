@@ -1,14 +1,61 @@
 /*
   Agency Mastery Design System, font loading
-  Raleway, Poppins, JetBrains Mono. All Google Fonts.
+  Self-hosted version. Use this when your tool requires font files to be uploaded
+  rather than loaded from a CDN.
 
-  Use this file when:
-    - Your tool wants font loading isolated from token variables
-    - You are loading tokens via JS or a tokens transformer that does not pass through CSS imports
-    - You want to inline this single rule at the top of a different stylesheet
+  Files live in /tokens/fonts/. Two variable fonts (Raleway, JetBrains Mono) plus
+  four Poppins static files. All licensed under the SIL Open Font License (OFL).
+  License texts in /tokens/fonts/licenses/.
 
-  If you are using tokens.css in this folder, you do not need this file separately.
-  tokens.css already contains the same import at the top.
+  If you can use a CDN instead, the same fonts load from Google Fonts via the URL
+  in tokens.css. Self-hosting is required for tools like Claude Design that block
+  external font loading.
 */
 
-@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@600;700&family=Poppins:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@font-face {
+  font-family: 'Raleway';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./fonts/Raleway-VariableFont_wght.ttf') format('truetype-variations');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/Poppins-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./fonts/Poppins-Medium.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./fonts/Poppins-SemiBold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./fonts/Poppins-Bold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('./fonts/JetBrainsMono-VariableFont_wght.ttf') format('truetype-variations');
+}
