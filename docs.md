@@ -81,6 +81,7 @@ In statement mode (Summit Black ground), the mark commonly appears bottom-right 
 | `ink-950` | `#0E1116` | Summit Black | Primary dark surface, headings |
 | `teal-500` | `#0FB8C1` | Signal Teal | Default mode accent, CTAs, emphasis |
 | `orange-400` | `#FF7A1A` | Signal Orange | Default mode urgency, statement mode brand |
+| `blue-500` | `#0B2E4F` | Deep Blue | Secondary dark surface for executive and premium authority moments |
 | `tension-500` | `#EF4444` | Tension Red | Statement mode only, names the problem |
 | `resolution-500` | `#10B981` | Resolution Emerald | Statement mode only, names the fix |
 
@@ -118,6 +119,7 @@ focus-ring    orange-400     Visible focus on dark
 - Default mode pages may use Signal Teal as the only accent. Signal Orange appears only when communicating urgency.
 - Statement mode pages may use up to three accents in a single layout: orange (brand), tension red (problem), resolution emerald (fix). Never mix more than one statement-mode accent into a default-mode page.
 - Never use teal in statement mode. Never use orange as decorative color in default mode.
+- Deep Blue is a secondary dark surface, not an accent. Use as a full-section background for authority and executive moments (board-level pages, premium offer pages, exit-stage content). Pair with white or Bone text. Never mix Deep Blue with Summit Black on the same page unless they are visually clearly separate sections.
 - Contrast targets: body text 4.5:1 minimum, large display 3:1 minimum.
 
 ## 4. Typography
@@ -129,6 +131,17 @@ focus-ring    orange-400     Visible focus on dark
 - **Mono: JetBrains Mono.** Reserved for statement mode pull-quotes and operator-style code-like emphasis.
 
 Pair rule: never use the same family for headlines and body. Do not introduce a third family beyond mono.
+
+### Loading
+
+All three families are Google Fonts. Loading is required, otherwise the browser substitutes system fonts and the type ladder breaks visually.
+
+| Method | What to use |
+|---|---|
+| Consuming `tokens.css` directly | Already wired. The file imports the fonts at the top. |
+| Loading via HTML `<link>` tags | Copy `tokens/fonts.html` into your page `<head>`. |
+| Loading via a separate stylesheet | Use `tokens/fonts.css`. It is one `@import` line. |
+| Tools asking for a single URL | `https://fonts.googleapis.com/css2?family=Raleway:wght@600;700&family=Poppins:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap` |
 
 ### Scale
 
@@ -341,6 +354,14 @@ See `voice.md` for the full rules. The shorthand:
 - Six-step message sequence: Bottleneck Awareness, Role Redesign, Leadership Layer, Profit Protection, Enterprise Value, Sellable Asset. Every long-form deliverable maps to one stage.
 
 ## Changelog
+
+### 1.4.0, 2026-04-25
+- Wired font loading into the tokens. `tokens.css` now imports Raleway, Poppins, and JetBrains Mono at the top, so any project consuming the file gets the brand fonts automatically. Added `tokens/fonts.css` (single @import) and `tokens/fonts.html` (link snippet) for tools that prefer isolated font loading. Added font source URLs to `tokens.json` typography metadata. Reason: Claude Design and similar tools warn when fonts are declared but not loaded, falling back to system substitutes.
+
+### 1.3.0, 2026-04-25
+- Added Deep Blue scale (`blue-50` through `blue-700`, base `#0B2E4F`). Promoted from Marketing's brand guidelines as a secondary dark surface for executive and premium authority moments. Added to brand brief, all token files, docs, and live style guide swatch row.
+- Synced Marketing's `agency-mastery-brand-guidelines.md` to use the Designer brand brief as visual source of truth. Marketing's old Performance Teal (`#00B3A4`), Strategic Orange (`#F26419`), and Black (`#111111`) replaced with Signal Teal, Signal Orange, and Summit Black.
+- Added cross-references in Marketing's `marketing-advisor-project-instructions.md` Knowledge Base Map and Authority Hierarchy so Marketing chats know to use the Designer design system for any visual deliverable.
 
 ### 1.2.0, 2026-04-25
 - Added Brand Mark section. Four canonical logo files now live in `Logos/`: lockup and mark only, each in light-bg and dark-bg treatments. Live style guide nav and footer use the real mark. Statement-mode hero pattern includes a watermark mark bottom-right at 70 percent opacity.

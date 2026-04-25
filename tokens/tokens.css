@@ -3,7 +3,13 @@
   CSS variables generated from tokens.json. Source of truth lives there.
   Two modes: default (light, web) and statement (dark, workshop).
   Apply mode by setting [data-mode="default"] or [data-mode="statement"] on a parent element.
+
+  Fonts are loaded via @import below. This makes tokens.css self-contained so any project
+  consuming this file gets Raleway, Poppins, and JetBrains Mono automatically.
+  If your tool prefers font loading via <link> tags or a separate file, see fonts.css and fonts.html.
 */
+
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@600;700&family=Poppins:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root,
 [data-mode="default"] {
@@ -39,6 +45,15 @@
   --c-orange-500: #E2610A;
   --c-orange-600: #B0490A;
   --c-orange-700: #803105;
+
+  --c-blue-50:  #E6EAF1;
+  --c-blue-100: #BDC8D9;
+  --c-blue-200: #8FA3BC;
+  --c-blue-300: #5C7A9D;
+  --c-blue-400: #2F567B;
+  --c-blue-500: #0B2E4F;
+  --c-blue-600: #082341;
+  --c-blue-700: #051932;
 
   --c-tension:    #EF4444;
   --c-resolution: #10B981;

@@ -22,8 +22,20 @@ design-system/
 ### In Claude Design
 Point Claude Design at `tokens/tokens.json` for the palette, type, spacing, radii, shadows, and motion. Hand it `voice.md` for copy rules. Hand it `docs.md` for component patterns and anti-patterns.
 
+If Claude Design warns "rendering typography with substitute web fonts," it needs the font import explicitly. Paste this URL into the font loading field, or paste the CSS @import below into its global stylesheet:
+
+```
+https://fonts.googleapis.com/css2?family=Raleway:wght@600;700&family=Poppins:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap
+```
+
+```css
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@600;700&family=Poppins:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+```
+
 ### In raw HTML or a static page
 Link `tokens/tokens.css` in your `<head>`, set `data-mode="default"` or `data-mode="statement"` on `<body>`, and use the variables. Example: `color: var(--text); background: var(--bg);`.
+
+`tokens.css` already imports Raleway, Poppins, and JetBrains Mono via Google Fonts. If you would rather load fonts with explicit `<link>` tags in the HTML head, copy the snippet from `tokens/fonts.html`.
 
 ### In a Tailwind project
 Drop `tokens/tailwind.config.js` in the project root, or copy the `theme.extend` block into an existing config. Class names like `bg-summit text-bone border-fog text-orange-400` are now wired to the brand.

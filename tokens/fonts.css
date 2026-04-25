@@ -1,0 +1,14 @@
+/*
+  Agency Mastery Design System, font loading
+  Raleway, Poppins, JetBrains Mono. All Google Fonts.
+
+  Use this file when:
+    - Your tool wants font loading isolated from token variables
+    - You are loading tokens via JS or a tokens transformer that does not pass through CSS imports
+    - You want to inline this single rule at the top of a different stylesheet
+
+  If you are using tokens.css in this folder, you do not need this file separately.
+  tokens.css already contains the same import at the top.
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@600;700&family=Poppins:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
